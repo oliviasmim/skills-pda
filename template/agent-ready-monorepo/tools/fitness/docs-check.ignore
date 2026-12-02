@@ -1,0 +1,10 @@
+# Paths the docs mention on purpose that don't exist in a fresh checkout. One per line, with the reason.
+
+.claude/skills                   # created by `npm run harness:sync` (gitignored symlink)
+.claude/agents                   # created by `npm run harness:sync` (gitignored symlink)
+tools/fitness/baseline.json      # created by `node tools/fitness/ratchet.mjs update` on first adoption
+docs/initiatives/_archive        # created by the gardener when the first initiative finishes
+
+# Scaffold examples: delete these lines once the libs exist in your repo (or fix the docs to your real names).
+libs/shared/util-format
+libs/shared/ui-primitives

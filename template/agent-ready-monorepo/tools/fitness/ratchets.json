@@ -1,0 +1,51 @@
+[
+  {
+    "id": "any-type",
+    "include": ["apps/**/*.{ts,tsx}", "libs/**/*.{ts,tsx}"],
+    "exclude": ["**/*.d.ts", "**/src/generated/**"],
+    "pattern": "(:\\s*any\\b|\\bas\\s+any\\b|<any>|\\bany\\[\\])",
+    "fix": "Replace `any` with the precise type, or `unknown` plus a type guard. Generated types never need `any`."
+  },
+  {
+    "id": "ts-suppression",
+    "include": ["apps/**/*.{ts,tsx}", "libs/**/*.{ts,tsx}"],
+    "exclude": ["**/src/generated/**"],
+    "pattern": "@ts-(ignore|nocheck)\\b",
+    "fix": "Fix the type error. If it's a known upstream bug, use `@ts-expect-error <reason + link>`."
+  },
+  {
+    "id": "eslint-disable",
+    "include": ["apps/**/*.{ts,tsx,js,mjs}", "libs/**/*.{ts,tsx,js,mjs}"],
+    "exclude": ["**/src/generated/**"],
+    "pattern": "eslint-disable(-next-line|-line)?\\b",
+    "fix": "Satisfy the rule instead of disabling it. If the rule is wrong, propose changing it in a separate harness PR."
+  },
+  {
+    "id": "use-effect-in-feature",
+    "include": ["libs/*/feature-*/**/*.tsx", "apps/**/*.tsx"],
+    "exclude": [],
+    "pattern": "\\buse(Layout)?Effect\\s*\\(",
+    "fix": "Derive in render, move the logic into the event handler, use a query hook, or reset with `key`. See docs/guides/react-patterns.md §2."
+  },
+  {
+    "id": "skipped-tests",
+    "include": ["**/*.{spec,test}.{ts,tsx}"],
+    "exclude": [],
+    "pattern": "\\b(it|test|describe)\\.(skip|only|todo)\\b|\\bx(it|describe)\\s*\\(",
+    "fix": "Make the test pass or delete it with an `Assertions-Removed:` trailer explaining why. Never ship .only."
+  },
+  {
+    "id": "vi-mock-internal",
+    "include": ["libs/**/*.{spec,test}.{ts,tsx}", "apps/**/*.{spec,test}.{ts,tsx}"],
+    "exclude": [],
+    "pattern": "\\b(vi|jest)\\.mock\\(\\s*['\"]\\.{1,2}/",
+    "fix": "Mock the network with MSW (src/testing/handlers.ts) instead of mocking our own modules."
+  },
+  {
+    "id": "todo-without-ticket",
+    "include": ["apps/**/*.{ts,tsx}", "libs/**/*.{ts,tsx}"],
+    "exclude": [],
+    "pattern": "\\bTODO\\b(?!\\s*\\(?[A-Z][A-Z0-9]+-\\d+)",
+    "fix": "Write `TODO(KEY-123): …` with a real ticket, or do it now."
+  }
+]

@@ -1,0 +1,35 @@
+# GitHub CODEOWNERS. Sections map to scopes (.agents/context/domain-map.md). Replace @groups with yours.
+# Red-tier sections require two approvals: set that in the project's approval rules for the section.
+
+[Harness and verifiers][2] @your-org/platform-dx
+/.agents/
+/.claude/
+/tools/
+/.github/workflows/**
+/.github/
+/eslint.config.mjs
+/.dependency-cruiser.cjs
+/knip.jsonc
+/AGENTS.md
+/CLAUDE.md
+/CODEOWNERS
+
+[Shared and design system][2] @your-org/platform-design-system
+/libs/shared/
+
+[Cart] @your-org/core-cart
+/libs/cart/
+/libs/cart/data-access/ @your-org/core-cart-seniors
+
+[Checkout] @your-org/core-purchase
+/libs/checkout/
+
+[Catalog] @your-org/discovery
+/libs/catalog/
+
+[Copy] @your-org/ux-writing
+/libs/*/i18n/
+
+[Docs]
+/docs/ @your-org/platform-dx
+/docs/initiatives/cart-api-v2/ @your-org/core-cart

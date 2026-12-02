@@ -1,0 +1,98 @@
+# The same commands humans and agents run locally. CI adds labels, Jira updates and failure digests around them.
+name: ci
+on:
+  pull_request:
+  schedule:
+    - cron: '0 5 * * *' # nightly trends and cleanup
+  workflow_dispatch:
+
+env:
+  NX_BASE: origin/${{ github.base_ref || 'main' }}
+
+jobs:
+  verify:
+    if: github.event_name == 'pull_request'
+    runs-on: ubuntu-latest
+    env:
+      PR_URL: ${{ github.event.pull_request.html_url }}
+    steps:
+      - uses: actions/checkout@v4
+        with: { fetch-depth: 0 }
+      - uses: actions/setup-node@v4
+        with: { node-version: 22, cache: npm }
+      - run: npm ci
+      - run: node tools/verify.mjs --base="$NX_BASE"
+      - if: failure()
+        run: |
+          node tools/ci/failure-digest.mjs .verify.log 60 > failure-digest.txt
+          node tools/ci/jira-sync.mjs pipeline_failed --digest-file failure-digest.txt
+      - if: success()
+        run: node tools/ci/jira-sync.mjs pipeline_passed
+      - if: always()
+        uses: actions/upload-artifact@v4
+        with: { name: verify-log, path: .verify.log, retention-days: 7 }
+
+  pr-policy:
+    if: github.event_name == 'pull_request'
+    runs-on: ubuntu-latest
+    permissions: { pull-requests: write, contents: read }
+    env:
+      PR_DESCRIPTION: ${{ github.event.pull_request.body }}
+      GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+      PR_URL: ${{ github.event.pull_request.html_url }}
+    steps:
+      - uses: actions/checkout@v4
+        with: { fetch-depth: 0 }
+      - uses: actions/setup-node@v4
+        with: { node-version: 22, cache: npm }
+      - run: npm ci
+      - name: Policy
+        run: |
+          LANE=$(echo '${{ join(github.event.pull_request.labels.*.name, ',') }}' | tr ',' '\n' | sed -n 's/^lane:\(.*\)$/\1/p' | head -1)
+          node tools/ci/pr-policy.mjs --base "$NX_BASE" ${LANE:+--lane "$LANE"} --json pr-policy.json
+      - name: Label the tier so reviewers can filter
+        if: always()
+        run: |
+          TIER=$(node -e "console.log(require('./pr-policy.json').tier)" 2>/dev/null || echo yellow)
+          gh pr edit ${{ github.event.pull_request.number }} --add-label "tier:$TIER" || true
+
+  contracts:
+    if: github.event_name == 'pull_request'
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with: { fetch-depth: 0 }
+      - uses: actions/setup-node@v4
+        with: { node-version: 22, cache: npm }
+      - run: npm ci
+      - run: npx nx affected -t codegen --base="$NX_BASE"
+      - run: git diff --exit-code -- 'libs/*/data-access/src/generated' || (echo "Generated contract changed. Run the codegen target and commit the result." && exit 1)
+
+  deep:
+    if: github.event_name == 'pull_request'
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with: { fetch-depth: 0 }
+      - uses: actions/setup-node@v4
+        with: { node-version: 22, cache: npm }
+      - run: npm ci
+      - run: npx playwright install --with-deps chromium
+      - run: node tools/verify.mjs --full --base="$NX_BASE"
+      - if: always()
+        uses: actions/upload-artifact@v4
+        with: { name: deep-report, path: "playwright-report/\n.verify.log" }
+
+  nightly:
+    if: github.event_name != 'pull_request'
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with: { node-version: 22, cache: npm }
+      - run: npm ci
+      - run: npx knip --reporter compact || true
+      - run: node tools/fitness/ratchet.mjs report
+      - run: node tools/fitness/flags-check.mjs --expired
+      - run: npx stryker run --incremental || true
+      - run: npx jscpd libs --min-tokens 60 --reporters console || true

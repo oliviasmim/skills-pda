@@ -1,0 +1,16 @@
+node_modules/
+dist/
+.next/
+coverage/
+.nx/
+.verify.log
+pr-policy.json
+failure-digest.txt
+playwright-report/
+reports/mutation/
+.stryker-tmp/
+.env
+.env.*
+# Created by `npm run harness:sync`; the source of truth is .agents/
+.claude/skills
+.claude/agents

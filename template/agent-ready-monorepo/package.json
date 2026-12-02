@@ -1,0 +1,13 @@
+{
+  "name": "agent-ready-monorepo",
+  "private": true,
+  "scripts": {
+    "verify": "node tools/verify.mjs",
+    "verify:full": "node tools/verify.mjs --full",
+    "fitness:report": "node tools/fitness/ratchet.mjs report",
+    "fitness:update": "node tools/fitness/ratchet.mjs update",
+    "harness:sync": "node tools/harness/sync.mjs",
+    "harness:lint": "node tools/fitness/harness-lint.mjs",
+    "policy": "node tools/ci/pr-policy.mjs --base origin/main"
+  }
+}

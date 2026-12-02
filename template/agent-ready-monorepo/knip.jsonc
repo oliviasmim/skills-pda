@@ -1,0 +1,16 @@
+{
+  // FF-06: dead files, unused exports, unused dependencies. Knip's Nx, Next, Vitest, Storybook and Playwright plugins
+  // turn on automatically when those packages are installed, so most entry points are found without listing them.
+  "$schema": "https://unpkg.com/knip@5/schema-jsonc.json",
+  "entry": [
+    "apps/*/app/**/{page,layout,route,template,loading,error,not-found,default}.tsx",
+    "apps/*/next.config.{js,mjs,ts}",
+    "libs/*/*/src/index.ts",
+    "tools/**/*.mjs"
+  ],
+  "project": ["apps/**/*.{ts,tsx}", "libs/**/*.{ts,tsx}", "tools/**/*.mjs"],
+  "ignore": ["**/src/generated/**"],
+  // Lib entry exports are public API. Report the ones no other project uses: a shrinking public API is a deeper module.
+  "includeEntryExports": true,
+  "ignoreExportsUsedInFile": true
+}

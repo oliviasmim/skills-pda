@@ -1,0 +1,47 @@
+{
+  "$comment": "Tier of a file = first match in order red → green → yellow; unmatched files are yellow. Tier of an PR = highest tier of its files. Explained in docs/architecture/risk-tiers.md.",
+  "tiers": {
+    "red": [
+      "libs/*/data-access/**",
+      "libs/shared/**",
+      "libs/payments/**",
+      "libs/auth/**",
+      "tools/**",
+      ".agents/**",
+      ".claude/**",
+      ".github/**",
+      ".github/workflows/**",
+      "AGENTS.md",
+      "**/AGENTS.md",
+      "CLAUDE.md",
+      "CODEOWNERS",
+      "eslint.config.mjs",
+      ".dependency-cruiser.cjs",
+      "knip.jsonc",
+      "nx.json",
+      "package.json",
+      "package-lock.json",
+      "tsconfig*.json",
+      "apps/*/next.config.*"
+    ],
+    "green": ["libs/*/i18n/**", "**/*.stories.tsx", "docs/**", "apps/playground/**", "*.md"],
+    "yellow": ["libs/**", "apps/**"]
+  },
+  "verifiers": [
+    "tools/**",
+    ".agents/hooks/**",
+    ".claude/settings.json",
+    "eslint.config.mjs",
+    ".dependency-cruiser.cjs",
+    "knip.jsonc",
+    ".github/workflows/**",
+    "tsconfig.base.json"
+  ],
+  "code": ["apps/**", "libs/**"],
+  "lanes": {
+    "copy": ["libs/*/i18n/**", "**/*.stories.tsx"],
+    "visual": ["libs/shared/ui-design-system/src/tokens/**", "**/*.stories.tsx"],
+    "prototype": ["apps/playground/**"],
+    "docs": ["docs/**"]
+  }
+}

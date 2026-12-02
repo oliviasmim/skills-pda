@@ -1,0 +1,25 @@
+# Per-initiative overrides. Invariants in .agents/workflows/autonomy.yaml always win.
+# No secrets, account IDs or absolute paths here: those come from CI variables.
+
+profile: semi # assisted | semi | autonomous; omit to use the tier default
+extra_gates: [] # e.g. [pre_push_review]
+
+agents:
+  # Roles are generic. Point them at the skill that carries this initiative's knowledge.
+  implementer_skills: [] # e.g. [api-version-migration]
+
+jira:
+  project: <KEY>
+  epic: <KEY-123>
+  # transition IDs are configured once in tools/ci/jira.config.json
+
+rollout: # read by release-watcher; delete if the initiative has no flag
+  flag: <flagName>
+  owner: <team or person>
+  expires: YYYY-MM-DD
+  service: <datadog service>
+  endpoints: []
+  tags: {} # new path, e.g. { cart.api.version: v2 }
+  baseline_tags: {} # old path, e.g. { cart.api.version: v1 }
+  steps: [1, 10, 50, 100] # percent
+  watch_window: 1h

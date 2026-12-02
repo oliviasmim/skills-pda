@@ -1,0 +1,15 @@
+{
+  "$comment": "Transition IDs differ per Jira workflow: GET /rest/api/2/issue/<KEY>/transitions lists them. Credentials come from CI variables JIRA_BASE_URL, JIRA_EMAIL, JIRA_TOKEN.",
+  "transitions": {
+    "pr_opened": "31",
+    "pipeline_passed": "91",
+    "merged": "41"
+  },
+  "comments": {
+    "pr_opened": "PR opened: {pr_url}",
+    "pipeline_passed": "Pipeline green. Ready for review: {pr_url}",
+    "pipeline_failed": "Pipeline failed on {pr_url}\n\n{digest}",
+    "merged": "Merged: {pr_url}"
+  },
+  "footer": "This comment was posted by CI automation."
+}

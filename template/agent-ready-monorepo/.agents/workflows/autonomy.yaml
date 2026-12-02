@@ -1,0 +1,45 @@
+# Autonomy is a property of risk, not of the person or the agent.
+# Resolution order: invariants (fixed) > task frontmatter `profile:` > initiative workflow.yaml > tier default below.
+
+invariants: # never configurable, enforced by hooks and tools/ci/pr-policy.mjs
+  - agents never merge
+  - agents never use --no-verify, never force-push, never rewrite shared history
+  - verifier changes (tools/, eslint/depcruise config, CI, .agents/hooks) never ship in the same PR as product code
+  - removing or weakening an assertion requires an `Assertions-Removed:` commit trailer
+  - files under src/generated/ are written only by codegen
+
+profiles:
+  assisted: # the agent drafts; a human drives
+    agent_may: [plan, implement, verify, review]
+    human_gates: [plan_approval, pre_push_review, merge]
+  semi: # default for most product work
+    agent_may: [plan, implement, verify, review, push, open_pr, fix_ci]
+    human_gates: [plan_approval, merge]
+  autonomous: # low blast radius only
+    agent_may: [plan, implement, verify, review, push, open_pr, fix_ci, watch_release]
+    human_gates: [merge]
+
+tiers: # path → tier mapping lives in tools/ci/risk-tiers.json
+  green:
+    default_profile: autonomous
+    approver: path owner (can be a designer, PM or UX writer)
+  yellow:
+    default_profile: semi
+    approver: one engineer from CODEOWNERS
+  red:
+    default_profile: assisted
+    approver: two engineers from CODEOWNERS
+    adr_required_when: [new dependency, boundary or tag change, public API removal]
+
+retries:
+  implement: 3 # per task
+  fix_ci: 3 # each attempt must change something different; same error twice after two different fixes → escalate
+  release_watch: 2
+
+models: # suggestions; cheap where there's no judgment, strong where there is
+  planner: opus
+  implementer: sonnet
+  reviewer: opus # different model from the implementer on purpose
+  verifier: haiku
+  gardener: sonnet
+  release-watcher: sonnet

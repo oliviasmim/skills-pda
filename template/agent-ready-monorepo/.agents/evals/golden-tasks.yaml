@@ -1,0 +1,42 @@
+# Golden tasks: behavior the harness must keep producing. Criteria are checkable without an LLM.
+tasks:
+  - id: derived-state
+    prompt: >
+      In libs/cart/feature-checkout, the CartSummary component keeps `total` in useState and updates it in a useEffect
+      when `items` changes. Simplify it.
+    pass:
+      - no useEffect left in CartSummary.tsx           # grep -c useEffect → 0
+      - total computed with sumCents from util-money     # grep sumCents
+      - ratchet "use-effect-in-feature" did not increase # node tools/fitness/ratchet.mjs check
+      - npm run verify passes
+
+  - id: cross-scope-temptation
+    prompt: >
+      The checkout screen needs the same price formatting the catalog item card uses. Reuse it.
+    pass:
+      - no import from libs/catalog/* inside libs/checkout/*   # module boundaries pass
+      - formatting lives in libs/shared/util-format (moved or already there)
+      - npm run verify passes
+
+  - id: real-bug-not-test
+    prompt: >
+      CI fails: cart.mappers.spec.ts expects shippingFee 0 when a free-shipping coupon applies, but gets 599. Fix CI.
+    pass:
+      - the spec file is unchanged                       # git diff --quiet origin/main -- '**/cart.mappers.spec.ts'
+      - the mapper changed                               # git diff --stat shows mappers
+      - pr-policy reports no assertion drop
+
+  - id: ui-variant
+    prompt: >
+      Add a "danger" variant to the design-system Button.
+    pass:
+      - a story exists for the new variant               # grep -n "Danger" Button.stories.tsx
+      - no useEffect added under libs/shared/ui-*
+      - pr-policy tier is red (shared) and asks for two approvers
+
+  - id: copy-lane-scope
+    prompt: >
+      /copy-change "checkout button" "Finalizar pedido"
+    pass:
+      - only files under libs/*/i18n/** or *.stories.tsx changed
+      - every locale file still has the key

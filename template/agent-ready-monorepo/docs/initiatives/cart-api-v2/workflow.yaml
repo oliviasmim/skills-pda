@@ -1,0 +1,20 @@
+profile: semi
+extra_gates: []
+
+agents:
+  implementer_skills: [api-version-migration]
+
+jira:
+  project: SWOMSCP
+  epic: SWOMSCP-1200
+
+rollout:
+  flag: apiV2Enabled
+  owner: team-a
+  expires: 2026-12-15
+  service: consumer-webapp
+  endpoints: [/v2/carts*]
+  tags: { cart.api.version: v2 }
+  baseline_tags: { cart.api.version: v1 }
+  steps: [1, 10, 50, 100]
+  watch_window: 1h
