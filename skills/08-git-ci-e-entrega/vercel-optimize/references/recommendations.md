@@ -78,7 +78,7 @@ interface Recommendation {
 
 The recommender prompt explicitly tells the agent to follow these rules. Sanitizers enforce them after generation.
 
-**Voice and tone** are governed by [`references/voice.md`](./voice.md). Read it before writing recommendation prose; it keeps reports direct, metric-grounded, and free of internal process terms.
+**Voice and tone** are governed by [`references/voice.md`](voice.md). Read it before writing recommendation prose; it keeps reports direct, metric-grounded, and free of internal process terms.
 
 ### Lead with impact
 

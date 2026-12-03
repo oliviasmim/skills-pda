@@ -305,7 +305,7 @@ function useToggleTask() {
 
 ## See Also
 
-For detailed accessibility requirements and testing tools, see `../../../referencias/checklists/accessibility-checklist.md`.
+For detailed accessibility requirements and testing tools, see `../../../docs/checklists/accessibility-checklist.md`.
 
 ## Common Rationalizations
 

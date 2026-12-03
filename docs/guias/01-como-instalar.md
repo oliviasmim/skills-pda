@@ -18,12 +18,12 @@ Abra o Claude Code e peça algo que combine com a `description` ("vamos fazer is
 
 ```bash
 mkdir -p .claude/agents
-cp subagentes/addy-osmani/code-reviewer.md .claude/agents/
+cp agents/addy-osmani/code-reviewer.md .claude/agents/
 ```
 
 ## Hooks
 
-Hooks são configurados em `.claude/settings.json`. Veja o exemplo comentado em [`hooks/README.md`](../hooks/README.md).
+Hooks são configurados em `.claude/settings.json`. Veja o exemplo comentado em [`hooks/README.md`](../../hooks/README.md).
 **Leia o script antes de instalar um hook:** ele roda na sua máquina, com as suas permissões.
 
 ## Outras ferramentas

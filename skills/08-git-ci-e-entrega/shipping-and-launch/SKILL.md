@@ -284,10 +284,10 @@ Every deployment needs a rollback plan before it happens:
 ```
 ## See Also
 
-- For the project-wide Definition of Done that every change must clear before this checklist, see `../../../referencias/checklists/definition-of-done.md`
-- For security pre-launch checks, see `../../../referencias/checklists/security-checklist.md`
-- For performance pre-launch checklist, see `../../../referencias/checklists/performance-checklist.md`
-- For accessibility verification before launch, see `../../../referencias/checklists/accessibility-checklist.md`
+- For the project-wide Definition of Done that every change must clear before this checklist, see `../../../docs/checklists/definition-of-done.md`
+- For security pre-launch checks, see `../../../docs/checklists/security-checklist.md`
+- For performance pre-launch checklist, see `../../../docs/checklists/performance-checklist.md`
+- For accessibility verification before launch, see `../../../docs/checklists/accessibility-checklist.md`
 - For the alerting rules and SLO-tied thresholds, see `observability-and-instrumentation`
 
 ## Common Rationalizations

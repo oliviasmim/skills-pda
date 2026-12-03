@@ -1,6 +1,6 @@
 # Como as peças se conectam
 
-Exemplo real do [`template/agent-ready-monorepo`](../template/agent-ready-monorepo/): uma pessoa digita `/ship TASK-12`.
+Exemplo real do [`templates/agent-ready-monorepo`](../../templates/agent-ready-monorepo/): uma pessoa digita `/ship TASK-12`.
 
 ```
  humano: /ship TASK-12
@@ -27,11 +27,11 @@ Exemplo real do [`template/agent-ready-monorepo`](../template/agent-ready-monore
 
 | No fluxo | Arquivo para estudar | Versão funcionando no template |
 |---|---|---|
-| skill `ship` | [`skills/14-harness-agent-ready/ship`](../skills/14-harness-agent-ready/ship/SKILL.md) | `template/agent-ready-monorepo/.agents/skills/ship` |
-| planner, implementer, verifier, reviewer | [`subagentes/harness-agent-ready/`](../subagentes/harness-agent-ready/) | `.agents/agents/` |
-| hooks | [`hooks/harness-agent-ready/`](../hooks/harness-agent-ready/) | `.agents/hooks/` + `.claude/settings.json` |
-| perfis de autonomia | [`contexto/harness-agent-ready/workflows/autonomy.yaml`](../contexto/harness-agent-ready/workflows/autonomy.yaml) | `.agents/workflows/` |
-| glossário, domínios, princípios | [`contexto/harness-agent-ready/context/`](../contexto/harness-agent-ready/context/) | `.agents/context/` |
+| skill `ship` | [`skills/14-harness-agent-ready/ship`](../../skills/14-harness-agent-ready/ship/SKILL.md) | `templates/agent-ready-monorepo/.agents/skills/ship` |
+| planner, implementer, verifier, reviewer | [`agents/harness-agent-ready/`](../../agents/harness-agent-ready/) | `.agents/agents/` |
+| hooks | [`hooks/harness-agent-ready/`](../../hooks/harness-agent-ready/) | `.agents/hooks/` + `.claude/settings.json` |
+| perfis de autonomia | [`docs/contexto/harness-agent-ready/workflows/autonomy.yaml`](../contexto/harness-agent-ready/workflows/autonomy.yaml) | `.agents/workflows/` |
+| glossário, domínios, princípios | [`docs/contexto/harness-agent-ready/context/`](../contexto/harness-agent-ready/context/) | `.agents/context/` |
 | política do PR | — | `tools/ci/pr-policy.mjs`, `.github/workflows/ci.yml` |
 | decisões | — | `docs/adr/` |
 

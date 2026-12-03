@@ -5,22 +5,37 @@ Organizada por tema, para você estudar na ordem em que usaria no dia a dia: ent
 
 ## Comece por aqui
 
-1. [O que é cada peça](docs/00-conceitos.md): skill, subagente, hook, AGENTS.md, contexto, evals.
-2. [Como instalar e testar uma skill](docs/01-como-instalar.md).
-3. [Trilhas de estudo](docs/02-trilhas-de-estudo.md): por onde começar conforme seu nível.
-4. [Como as peças se conectam](docs/03-como-as-pecas-se-conectam.md): um fluxo real, do pedido ao pull request.
+1. [O que é cada peça](docs/guias/00-conceitos.md): skill, subagente, hook, AGENTS.md, contexto, evals.
+2. [Como instalar e testar uma skill](docs/guias/01-como-instalar.md).
+3. [Trilhas de estudo](docs/guias/02-trilhas-de-estudo.md): por onde começar conforme seu nível.
+4. [Como as peças se conectam](docs/guias/03-como-as-pecas-se-conectam.md): um fluxo real, do pedido ao pull request.
 
 ## Mapa do repositório
 
-| Pasta | O que tem | Leia quando |
-|---|---|---|
-| [`skills/`](skills/) | 167 skills em 14 temas numerados | quiser ensinar um procedimento ao agente |
-| [`subagentes/`](subagentes/) | agentes especializados (revisor, testador, planejador…) | uma tarefa precisa de contexto limpo ou de um olhar independente |
-| [`hooks/`](hooks/) | scripts que rodam antes/depois de cada ação do agente | uma regra tem que valer **sempre**, sem depender do modelo lembrar |
-| [`contexto/`](contexto/) | glossário, mapa de domínios, princípios, perfis de autonomia, evals | quiser ver como dar ao agente fatos sobre o projeto |
-| [`referencias/`](referencias/) | checklists (segurança, performance, testes, acessibilidade…) | for revisar ou definir "pronto" |
-| [`template/agent-ready-monorepo/`](template/agent-ready-monorepo/) | um monorepo completo onde tudo isso funciona junto | quiser ver as peças ligadas de verdade |
-| [`docs/`](docs/) | explicações em português | sempre que algo não fizer sentido |
+```
+.
+├── skills/      167 skills, em 14 temas numerados na ordem do ciclo de desenvolvimento
+├── agents/      subagentes (revisor, testador, planejador…), separados por autor
+├── hooks/       scripts que o harness roda antes/depois de cada ação do agente
+├── docs/
+│   ├── guias/       explicações em português: conceitos, instalação, trilhas, fluxo completo
+│   ├── checklists/  segurança, performance, testes, acessibilidade, definição de pronto
+│   └── contexto/    exemplo de contexto de projeto: glossário, domínios, autonomia, evals
+├── templates/   agent-ready-monorepo: um projeto completo com tudo isso ligado
+├── licenses/    licenças originais dos autores
+├── CREDITOS.md
+└── LICENSE
+```
+
+| Pasta | Leia quando |
+|---|---|
+| [`skills/`](skills/) | quiser ensinar um procedimento ao agente |
+| [`agents/`](agents/) | uma tarefa precisa de contexto limpo ou de um olhar independente |
+| [`hooks/`](hooks/) | uma regra tem que valer **sempre**, sem depender do modelo lembrar |
+| [`docs/guias/`](docs/guias/) | algo não fizer sentido: comece pelo [00-conceitos](docs/guias/00-conceitos.md) |
+| [`docs/checklists/`](docs/checklists/) | for revisar ou definir "pronto" |
+| [`docs/contexto/`](docs/contexto/) | quiser ver como dar ao agente fatos sobre o projeto |
+| [`templates/`](templates/) | quiser ver as peças funcionando juntas |
 
 ## Skills por tema
 

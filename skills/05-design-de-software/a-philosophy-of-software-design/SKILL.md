@@ -47,8 +47,8 @@ The fundamental problem in software design is managing complexity. This skill te
 
 ## Quick Start
 
-1. Read the [README](./README.md) for an overview
-2. Start with [01-complexity-management.md](./01-complexity-management.md) to understand the core philosophy
+1. Read the [README](README.md) for an overview
+2. Start with [01-complexity-management.md](01-complexity-management.md) to understand the core philosophy
 3. Reference specific skills as needed during development
 4. Use red flags and principles as a code review checklist
 

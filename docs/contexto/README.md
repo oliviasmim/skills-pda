@@ -1,6 +1,6 @@
 # Contexto
 
-Fatos que o agente lê sob demanda para entender o projeto. Exemplo autoral, do [template](../template/agent-ready-monorepo/).
+Fatos que o agente lê sob demanda para entender o projeto. Exemplo autoral, do [template](../../templates/agent-ready-monorepo/).
 
 | Arquivo | O que ensina |
 |---|---|

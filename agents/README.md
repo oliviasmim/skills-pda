@@ -2,11 +2,11 @@
 
 Um subagente é um arquivo `.md` com frontmatter (`name`, `description`, ferramentas) e instruções. O agente principal delega uma tarefa a ele; o subagente trabalha num contexto limpo e devolve só o resultado.
 
-Instale copiando para `.claude/agents/`. Veja [docs/00-conceitos.md](../docs/00-conceitos.md).
+Instale copiando para `.claude/agents/`. Veja [docs/00-conceitos.md](../docs/guias/00-conceitos.md).
 
 ## harness-agent-ready (autoral)
 
-Trabalham juntos, orquestrados pela skill [`ship`](../skills/14-harness-agent-ready/ship/SKILL.md). Fluxo em [docs/03](../docs/03-como-as-pecas-se-conectam.md).
+Trabalham juntos, orquestrados pela skill [`ship`](../skills/14-harness-agent-ready/ship/SKILL.md). Fluxo em [docs/03](../docs/guias/03-como-as-pecas-se-conectam.md).
 
 | Subagente | Papel |
 |---|---|

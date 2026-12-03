@@ -1,6 +1,6 @@
 # Harness agent ready
 
-Minhas skills do monorepo-modelo. Funcionam junto com os subagentes e hooks deste repo (veja template/).
+Minhas skills do monorepo-modelo. Funcionam junto com os subagentes e hooks deste repo (veja templates/).
 
 | Skill | Autor | Quando usar |
 |---|---|---|

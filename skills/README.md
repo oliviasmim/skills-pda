@@ -3,7 +3,7 @@
 Organizadas na ordem do ciclo de desenvolvimento. Cada pasta tem um README com a tabela: skill, autor e quando usar.
 Skills de autores diferentes sobre o mesmo assunto ficam lado a lado de propósito: compare as abordagens.
 
-Como instalar: [docs/01-como-instalar.md](../docs/01-como-instalar.md).
+Como instalar: [docs/01-como-instalar.md](../docs/guias/01-como-instalar.md).
 - [`01-fundamentos-de-agentes`](01-fundamentos-de-agentes/README.md)
 - [`02-ideacao-e-requisitos`](02-ideacao-e-requisitos/README.md)
 - [`03-planejamento-e-specs`](03-planejamento-e-specs/README.md)

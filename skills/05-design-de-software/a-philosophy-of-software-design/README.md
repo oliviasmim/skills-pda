@@ -16,7 +16,7 @@ Complexity makes systems hard to understand and modify. The goal is to minimize 
 
 ## Skills Overview
 
-### 1. [Complexity Management](./01-complexity-management.md)
+### 1. [Complexity Management](01-complexity-management.md)
 **Core Focus**: Understanding and fighting complexity
 
 Key concepts:
@@ -30,7 +30,7 @@ Key concepts:
 
 ---
 
-### 2. [Deep Modules and Abstraction](./02-deep-modules.md)
+### 2. [Deep Modules and Abstraction](02-deep-modules.md)
 **Core Focus**: Creating powerful abstractions with simple interfaces
 
 Key concepts:
@@ -44,7 +44,7 @@ Key concepts:
 
 ---
 
-### 3. [Error Handling](./03-error-handling.md)
+### 3. [Error Handling](03-error-handling.md)
 **Core Focus**: Defining errors out of existence
 
 Key concepts:
@@ -58,7 +58,7 @@ Key concepts:
 
 ---
 
-### 4. [Naming and Obviousness](./04-naming-obviousness.md)
+### 4. [Naming and Obviousness](04-naming-obviousness.md)
 **Core Focus**: Making code self-documenting and obvious
 
 Key concepts:
@@ -72,7 +72,7 @@ Key concepts:
 
 ---
 
-### 5. [Comments and Documentation](./05-comments-documentation.md)
+### 5. [Comments and Documentation](05-comments-documentation.md)
 **Core Focus**: Documenting what code cannot express
 
 Key concepts:
@@ -86,7 +86,7 @@ Key concepts:
 
 ---
 
-### 6. [General-Purpose Design](./06-general-purpose-design.md)
+### 6. [General-Purpose Design](06-general-purpose-design.md)
 **Core Focus**: Somewhat general-purpose is deeper
 
 Key concepts:
@@ -100,7 +100,7 @@ Key concepts:
 
 ---
 
-### 7. [Design Process](./07-design-process.md)
+### 7. [Design Process](07-design-process.md)
 **Core Focus**: How to approach design
 
 Key concepts:
@@ -114,7 +114,7 @@ Key concepts:
 
 ---
 
-### 8. [Consistency and Conventions](./08-consistency-conventions.md)
+### 8. [Consistency and Conventions](08-consistency-conventions.md)
 **Core Focus**: Leverage through consistency
 
 Key concepts:
