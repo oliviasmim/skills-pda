@@ -1,6 +1,6 @@
 # Créditos e licenças
 
-As skills foram copiadas dos repositórios abaixo e reorganizadas por tema. Pequenas edições: remoção de referências a GitLab.
+As skills foram copiadas dos repositórios abaixo e reorganizadas por tema. Algumas tiveram pequenas edições pontuais.
 Ao reutilizar, mantenha o crédito e a licença de quem escreveu.
 
 | Autor | Repositório original | Licença | Onde está aqui |
